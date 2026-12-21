@@ -22,12 +22,12 @@ jobs:
         with:
           args: -Dsonar.qualitygate.wait=true
 
-  dependencias:
+ dependencias:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Escaneo de dependencias con Trivy
-        uses: aquasecurity/trivy-action@master
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           scan-type: 'fs'
           scan-ref: '.'
