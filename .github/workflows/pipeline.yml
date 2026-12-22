@@ -41,7 +41,7 @@ jobs:
           python-version: "3.12"
       - run: "pip install --only-binary :all: pip-audit==2.8.0"
       - run: pip-audit -r requirements.txt
-imagen:
+  imagen:
     needs: [sast, secretos, dependencias]
     runs-on: ubuntu-latest
     steps:
