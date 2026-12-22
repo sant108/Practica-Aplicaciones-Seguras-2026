@@ -39,5 +39,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install --only-binary :all: pip-audit==2.8.0
+      - run: "pip install --only-binary :all: pip-audit==2.8.0"
       - run: pip-audit -r requirements.txt
