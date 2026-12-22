@@ -6,4 +6,4 @@ COPY . .
 RUN useradd --system --uid 10001 app
 USER app
 EXPOSE 8000
-CMD ["python", "app.py"]
+CMD ["python", "app/main.py"]
