@@ -1,8 +1,36 @@
+import logging
 import sqlite3
-#Solo para comprobar que funciona el action
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
+
+# Configuración de logs seguros (Paso 8.2)
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s %(levelname)s %(name)s %(message)s",
+)
+log = logging.getLogger("seguridad")
 
 app = FastAPI(title="Aplicaciones Seguras UTP")
+
+
+# Cabeceras de seguridad (Paso 8.1)
+@app.middleware("http")
+async def cabeceras_seguras(request: Request, call_next):
+    response = await call_next(request)
+    response.headers["Content-Security-Policy"] = "default-src 'self'"
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Strict-Transport-Security"] = "max-age=31536000"
+    return response
+
+
+@app.get("/")
+def root():
+    return {"mensaje": "Aplicaciones Seguras UTP - en produccion"}
+
+
+@app.get("/health")
+def health():
+    return {"status": "ok"}
 
 
 def build_catalog():
@@ -43,6 +71,6 @@ def get_module(module_id: int):
     finally:
         database.close()
     if row is None:
+        log.warning("acceso_inexistente modulo_id=%r", module_id)
         raise HTTPException(status_code=404, detail="Módulo inexistente")
     return {"id": row[0], "nombre": row[1], "estado": "Disponible para consulta"}
-
